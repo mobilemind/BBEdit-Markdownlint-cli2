@@ -31,7 +31,7 @@ Initial development and testing was performed with:
 ## Installation
 
 1. Download and unzip the package:
-   [Markdownlint-cli2.bbpackage_v0.9.7.zip](https://github.com/mobilemind/BBEdit-Markdownlint-cli2/raw/main/dist/Markdownlint-cli2.bbpackage_v0.9.7.zip)
+   [Markdownlint-cli2.bbpackage_v0.9.7.zip](https://github.com/mobilemind/BBEdit-Markdownlint-cli2/releases/latest/download/Markdownlint-cli2.bbpackage_v0.9.7.zip)
 2. Double–click the Markdownlint-cli2.bbpackage, BBEdit will prompt you to
    install (or update), and restart.
 
@@ -92,3 +92,17 @@ to check the `src/Scripts/Markdownlint-cli2.sh` shell script, if shellcheck is
 installed. Likewise, it will use [cspell](https://github.com/streetsidesoftware/cspell)
 to spell check the `README.md` file and the shell script. If those utilities
 are not installed, the make file proceeds anyway.
+
+## Releasing
+
+Set the version in `src/Info.plist`, run `make dist`, and commit the changes to
+`main`. Then tag that commit and publish the release with the zip in one step:
+
+    git tag -s vX.Y.Z -m "Release vX.Y.Z"
+    git push origin vX.Y.Z
+    gh release create vX.Y.Z dist/Markdownlint-cli2.bbpackage_vX.Y.Z.zip \
+      --verify-tag --generate-notes
+
+Published releases are immutable: the zip cannot be added or replaced after
+publishing, and the tag cannot be moved or deleted. To correct a bad release,
+publish a new version.
